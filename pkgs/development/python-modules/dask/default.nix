@@ -3,7 +3,6 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
-  pythonAtLeast,
   util-linux,
 
   # build-system
@@ -38,20 +37,20 @@
   pytest-rerunfailures,
   pytest-timeout,
   pytest-xdist,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   versionCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "dask";
-  version = "2026.8.0";
+  version = "2026.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dask";
     repo = "dask";
     tag = finalAttrs.version;
-    hash = "sha256-DFPd46cBirwztmZJvRKS8u5qvYMEIWfy90QR2AeBu3c=";
+    hash = "sha256-WqpGzzFwXGSrUJMPlF3lUpBQVfSLNwYF3tEtW+UTaQA=";
   };
 
   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
@@ -109,7 +108,7 @@ buildPythonPackage (finalAttrs: {
     pytest-rerunfailures
     pytest-timeout
     pytest-xdist
-    pytestCheckHook
+    pytest9_1CheckHook
     versionCheckHook
   ]
   ++ finalAttrs.passthru.optional-dependencies.array
@@ -136,10 +135,6 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # RuntimeWarning: divide by zero encountered in det
     "test_array_notimpl_function_dask"
-  ]
-  ++ lib.optionals (pythonAtLeast "3.14") [
-    # https://github.com/dask/dask/issues/12042
-    "test_multiple_repartition_partition_size"
   ];
 
   __darwinAllowLocalNetworking = true;
