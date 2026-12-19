@@ -88,12 +88,12 @@
 }:
 
 let
-  version = "0.31.3";
+  version = "0.32.0";
   src = fetchFromGitHub {
     owner = "wandb";
     repo = "wandb";
     tag = "v${version}";
-    hash = "sha256-sLdcCfFlMK0zwjPSpZZCeXAw13QRopnkPbVYArnX3cY=";
+    hash = "sha256-zmRjI8row+0VblcRhaa543HMRNyYyheVRk4yJH+BnfI=";
   };
 
   wandb-symon = rustPlatform.buildRustPackage {
